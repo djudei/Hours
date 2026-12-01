@@ -6,6 +6,7 @@ import { CODES } from './regles.js';
 import { duree, titreJour, couleurChoix, libelleChoix } from './format.js';
 import { normaliser } from './regles.js';
 import { LONGUEUR_MAX_TITRE } from './manuels.js';
+import { champHeure } from './champ-heure.js';
 
 const TRACE_COCHE = 'M5 12.5l4.5 4.5L19 7.5';
 const TRACE_LOUPE = 'M11 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM20 20l-4.2-4.2';
@@ -90,8 +91,8 @@ function blocManuel(tri, creneau, actions, date) {
     const champ = (id, attributs) => h('input', { id, ...attributs });
     const v = tri.saisie || { nouvelleDate: date, debut: creneau.debut, fin: creneau.fin, titre: creneau.titre };
     const jour = champ('modif-date', { type: 'date', value: v.nouvelleDate });
-    const debut = champ('modif-debut', { type: 'time', step: 900, value: v.debut });
-    const fin = champ('modif-fin', { type: 'time', step: 900, value: v.fin });
+    const debut = champHeure('modif-debut', v.debut, t('manuel.debut'));
+    const fin = champHeure('modif-fin', v.fin, t('manuel.fin'));
     const titre = champ('modif-titre', { type: 'text', value: v.titre, maxlength: LONGUEUR_MAX_TITRE, enterkeyhint: 'done' });
     const ligne = (id, libelle, element) => h('label', { class: 'champ-ligne', for: id }, h('span', {}, libelle), element);
     const valider = (evenement) => {

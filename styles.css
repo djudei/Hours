@@ -797,3 +797,27 @@ body.feuille-ouverte { overflow: hidden; }
 .modification { display: flex; flex-direction: column; gap: 10px; }
 .groupe-modification { display: flex; gap: 8px; }
 .groupe-modification > button { flex: 1; }
+
+/* ---------- Choix d'une heure (deux pastilles : heures | minutes) ---------- */
+.champ-heure { display: inline-flex; align-items: center; gap: 4px; flex: none; }
+.champ-ligne .champ-heure select.heure-liste {
+  flex: none;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 52px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: var(--badge-fond);
+  color: var(--badge-texte);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  text-align-last: center;
+  cursor: pointer;
+}
+.champ-ligne .champ-heure select.heure-liste:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.heure-separateur { font-size: 17px; font-weight: 600; color: var(--badge-texte); }

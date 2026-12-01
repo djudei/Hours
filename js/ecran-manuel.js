@@ -4,6 +4,7 @@ import { t } from './textes.js';
 import { titreJour, couleurChoix, libelleChoix } from './format.js';
 import { LONGUEUR_MAX_TITRE } from './manuels.js';
 import { CODES } from './regles.js';
+import { champHeure } from './champ-heure.js';
 
 const PAS_MINUTES = 15;
 const DUREE_PAR_DEFAUT = 60;
@@ -44,8 +45,8 @@ export function heuresParDefaut(date, aujourdhui, maintenant = new Date()) {
 export function feuilleNouveau(nouveau, projets, tousProjets, actions) {
   const titre = h('input', { id: 'manuel-titre', type: 'text', value: nouveau.titre, maxlength: LONGUEUR_MAX_TITRE,
     placeholder: t('manuel.intitule.exemple') });
-  const debut = h('input', { id: 'manuel-debut', type: 'time', step: PAS_MINUTES * 60, value: nouveau.debut });
-  const fin = h('input', { id: 'manuel-fin', type: 'time', step: PAS_MINUTES * 60, value: nouveau.fin });
+  const debut = champHeure('manuel-debut', nouveau.debut, t('manuel.debut'));
+  const fin = champHeure('manuel-fin', nouveau.fin, t('manuel.fin'));
   // Ce qui est tapé est gardé dans `nouveau` : un nouvel affichage de la fenêtre ne l'efface pas.
   [[titre, 'titre'], [debut, 'debut'], [fin, 'fin']].forEach(([champ, cle]) => champ.addEventListener('input', () => { nouveau[cle] = champ.value; }));
   // Un appui sur un projet (ou Pause, Congé, Ignoré) le met en surbrillance ; rien n'est enregistré
